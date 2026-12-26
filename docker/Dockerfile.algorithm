@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY algorithms/ algorithms/
+COPY docker/requirements.algorithm.txt docker/requirements.algorithm.txt
+RUN pip install --no-cache-dir -r docker/requirements.algorithm.txt
+# CPU-only, offline at runtime: no network, no API keys.
+CMD ["python3", "-c", "import sys; sys.path.insert(0,'algorithms/methods'); from trajectory_guide import create_algorithm; print(create_algorithm().get_guidance(goal='heat some tomato and put it in fridge').text)"]

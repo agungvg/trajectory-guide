@@ -1,0 +1,23 @@
+[
+  {
+    "mode": "bm25",
+    "queries": 16,
+    "recall@1": 0.75,
+    "recall@3": 1.0,
+    "mrr": 0.875
+  },
+  {
+    "mode": "hybrid",
+    "queries": 16,
+    "recall@1": 0.8125,
+    "recall@3": 1.0,
+    "mrr": 0.9062
+  },
+  {
+    "mode": "hybrid+rerank",
+    "queries": 16,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0
+  }
+]

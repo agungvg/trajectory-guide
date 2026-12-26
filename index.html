@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrajectoryGuide — WSDM Cup 2027 Agentic Search</title>
+<style>
+:root{--bg:#0f1419;--card:#1a222c;--ink:#e8eef4;--mut:#9fb0bf;--acc:#f0b429;--line:#2a3644}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:2.2rem;line-height:1.15;margin:0 0 8px}h2{margin-top:40px;font-size:1.25rem}
+.sub{color:var(--mut);font-size:1.05rem}.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);
+border-radius:999px;padding:2px 12px;font-size:.8rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card b{color:var(--acc)}table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--card)}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0}
+code{background:#0a0e12;padding:1px 6px;border-radius:6px}a{color:var(--acc)}
+@media(max-width:560px){h1{font-size:1.7rem}main{padding:32px 16px 56px}}
+</style></head><body><main>
+<span class="tag">WSDM Cup 2027 · Agentic Search over Instruction Trajectories</span>
+<h1>TrajectoryGuide</h1>
+<p class="sub">Hybrid retrieval, procedure-aware reranking and adaptive guidance
+for the fixed agent in ALFWorld, WebShop and HotpotQA. CPU-only, offline,
+stdlib-only — no model download, no network, no API keys.</p>
+
+<div class="warn"><b>Status (26 Dec 2026):</b> official registration closed
+23:59 HKT (UTC+8) on 22 Dec 2026; 27 Dec is the mid-term submission cutoff
+for registered teams. A late-exception appeal is drafted; this baseline is
+packaged and ready if admitted (final deadline 5 Feb 2027).</div>
+
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><b>1 · Hybrid retrieval</b><p>BM25 + TF-IDF (word &amp; char
+4-grams) fused with Reciprocal Rank Fusion, per domain.</p></div>
+<div class="card"><b>2 · Procedure rerank</b><p>Verb/procedure match weighted
+above noun overlap — procedures transfer across objects, nouns don't.
+MMR diversity across the top-3 examples.</p></div>
+<div class="card"><b>3 · Adaptive guidance</b><p>Generalized action skeleton,
+domain playbook, state summary and loop detection, composed before every
+model call.</p></div>
+</div>
+
+<h2>Honest local evaluation</h2>
+<p>Synthetic labeled corpus (32 trajectories, 16 held-out queries, 8 procedure
+families). Procedure-retrieval proxy only — not an official hidden-test score.
+Official validation baselines: BM25 0.4141, Dense Static 0.4278.</p>
+<table><tr><th>Mode</th><th>Recall@1</th><th>Recall@3</th><th>MRR</th></tr>
+<tr><td>BM25 only</td><td>0.750</td><td>1.000</td><td>0.875</td></tr>
+<tr><td>Hybrid RRF</td><td>0.812</td><td>1.000</td><td>0.906</td></tr>
+<tr><td><b>Hybrid + rerank</b></td><td><b>1.000</b></td><td><b>1.000</b></td><td><b>1.000</b></td></tr></table>
+
+<h2>Run it</h2>
+<p><code>python3 eval_harness.py</code> · <code>python3 -m pytest tests/ -q</code> (6 tests)</p>
+<p>Team: Agung Premana (Lyso), solo, Jakarta, Indonesia ·
+<a href="https://github.com/agungvg">github.com/agungvg</a> ·
+Official challenge: <a href="https://wsdm2027-cup.github.io/agenticsearch/">wsdm2027-cup.github.io/agenticsearch</a></p>
+</main></body></html>
